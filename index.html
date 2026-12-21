@@ -1,0 +1,1491 @@
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laila y Alex — Nuestro Álbum</title>
+
+  <!-- Google Fonts: Tipografías editoriales modernas y elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            graphite: '#111114',
+            surface: '#16161B',
+            champagne: '#D4AF91',
+            roseGold: '#C98A7C',
+            silver: '#A1A1AA',
+            offwhite: '#F4F4F5',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================
+       ESTILOS PERSONALIZADOS — TEMA OSCURO ELEGANTE
+       ===================================================== */
+    html {
+      scroll-behavior: smooth;
+      background-color: #0A0A0C;
+    }
+
+    body {
+      background-color: #0A0A0C;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(201, 138, 124, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(212, 175, 145, 0.06), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(255, 255, 255, 0.03), transparent 40%);
+      background-attachment: fixed;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Partículas sutiles tipo polvo dorado / estrellas */
+    .ambient-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .dot {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(212, 175, 145, 0.8), transparent 70%);
+      animation: floatSlow linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.35; }
+      100% { transform: translateY(-108vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Latido suave para el sello del sobre */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .seal-heart {
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    /* =====================================================
+       SOBRE INTERACTIVO OSCURO (NEGRO MATE + ORO ROSA)
+       ===================================================== */
+    .envelope-stage {
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: 240px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:not(.is-open):hover {
+      transform: translateY(-6px);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #1A1A20, #121216);
+      border: 1px solid rgba(212, 175, 145, 0.25);
+      border-radius: 14px;
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.8),
+        0 0 30px -10px rgba(212, 175, 145, 0.15);
+      z-index: 1;
+    }
+
+    .letter-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 12px;
+      height: 82%;
+      background: linear-gradient(180deg, #1D1D22 0%, #16161B 100%);
+      border: 1px solid rgba(212, 175, 145, 0.35);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      z-index: 2;
+      transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) 0.25s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+    }
+
+    .envelope-wrapper.is-open .letter-peek {
+      transform: translateY(-108px);
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #18181D, #131317);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      border-right: 1px solid rgba(212, 175, 145, 0.1);
+    }
+
+    .envelope-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #1A1A20, #121216);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1E1E24 0%, #141418 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 14px 14px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #23232A 0%, #17171C 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.3s;
+      z-index: 5;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -22%);
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #B85D63, #6E232B);
+      border: 1.5px solid rgba(212, 175, 145, 0.55);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.6),
+        inset 0 2px 6px rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -22%) scale(0.5);
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       MODALES (CARTA, LIGHTBOX, AÑADIR, CONFIRMACIÓN)
+       ===================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 7, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: linear-gradient(165deg, #16161B 0%, #101014 100%);
+      border: 1px solid rgba(212, 175, 145, 0.3);
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        0 0 40px -15px rgba(212, 175, 145, 0.15);
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-overlay.visible .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-card::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-card::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 145, 0.3);
+      border-radius: 9999px;
+    }
+
+    /* =====================================================
+       MARCOS DE FOTOS (ÁLBUM EDITORIAL / POLAROID OSCURA)
+       ===================================================== */
+    .photo-card {
+      position: relative;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 10px 16px 10px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 145, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9),
+                  0 0 25px -10px rgba(212, 175, 145, 0.18);
+    }
+
+    .photo-card img {
+      transition: transform 0.5s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Botón discreto de eliminar recuerdo */
+    .delete-memory-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: rgba(10, 10, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F4F4F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      z-index: 10;
+    }
+
+    .photo-card:hover .delete-memory-btn,
+    .delete-memory-btn:focus {
+      opacity: 1;
+    }
+
+    .delete-memory-btn:hover {
+      background: rgba(184, 93, 99, 0.9);
+      border-color: rgba(212, 175, 145, 0.5);
+      transform: scale(1.08);
+    }
+
+    @media (hover: none) {
+      .delete-memory-btn {
+        opacity: 0.85;
+      }
+    }
+
+    /* Separador editorial fino */
+    .editorial-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 145, 0.35), transparent);
+    }
+
+    /* Pulso sutil para el indicador de sincronización en vivo */
+    @keyframes syncPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .sync-dot-live {
+      animation: syncPulse 2s ease-in-out infinite;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Inter", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-right-3{right:-0.75rem}.-top-3{top:-0.75rem}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.right-4{right:1rem}.right-5{right:1.25rem}.top-4{top:1rem}.z-10{z-index:10}.z-40{z-index:40}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-3{margin-top:0.75rem}.mt-auto{margin-top:auto}.mt-0\.5{margin-top:0.125rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/5\]{aspect-ratio:4/5}.aspect-square{aspect-ratio:1 / 1}.h-1{height:0.25rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-44{height:11rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-60{max-height:15rem}.max-h-\[70vh\]{max-height:70vh}.min-h-\[160px\]{min-height:160px}.min-h-screen{min-height:100vh}.w-1{width:0.25rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-44{width:11rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-16 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-24 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(6rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(6rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-dashed{border-style:dashed}.border-champagne\/25{border-color:rgb(212 175 145 / 0.25)}.border-champagne\/30{border-color:rgb(212 175 145 / 0.3)}.border-champagne\/40{border-color:rgb(212 175 145 / 0.4)}.border-roseGold\/40{border-color:rgb(201 138 124 / 0.4)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-champagne{--tw-bg-opacity:1;background-color:rgb(212 175 145 / var(--tw-bg-opacity, 1))}.bg-graphite{--tw-bg-opacity:1;background-color:rgb(17 17 20 / var(--tw-bg-opacity, 1))}.bg-graphite\/70{background-color:rgb(17 17 20 / 0.7)}.bg-obsidian{--tw-bg-opacity:1;background-color:rgb(10 10 12 / var(--tw-bg-opacity, 1))}.bg-offwhite{--tw-bg-opacity:1;background-color:rgb(244 244 245 / var(--tw-bg-opacity, 1))}.bg-roseGold{--tw-bg-opacity:1;background-color:rgb(201 138 124 / var(--tw-bg-opacity, 1))}.bg-roseGold\/15{background-color:rgb(201 138 124 / 0.15)}.bg-surface{--tw-bg-opacity:1;background-color:rgb(22 22 27 / var(--tw-bg-opacity, 1))}.bg-surface\/60{background-color:rgb(22 22 27 / 0.6)}.bg-surface\/80{background-color:rgb(22 22 27 / 0.8)}.bg-surface\/90{background-color:rgb(22 22 27 / 0.9)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.pb-1{padding-bottom:0.25rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pt-1{padding-top:0.25rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-editorial{font-family:"Cormorant Garamond", serif}.font-serif{font-family:"Playfair Display", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.15em\]{letter-spacing:0.15em}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-champagne{--tw-text-opacity:1;color:rgb(212 175 145 / var(--tw-text-opacity, 1))}.text-obsidian{--tw-text-opacity:1;color:rgb(10 10 12 / var(--tw-text-opacity, 1))}.text-offwhite{--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.text-offwhite\/90{color:rgb(244 244 245 / 0.9)}.text-roseGold{--tw-text-opacity:1;color:rgb(201 138 124 / var(--tw-text-opacity, 1))}.text-silver{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-silver\/70{color:rgb(161 161 170 / 0.7)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-champagne\/10{--tw-shadow-color:rgb(212 175 145 / 0.1);--tw-shadow:var(--tw-shadow-colored)}.shadow-obsidian\/80{--tw-shadow-color:rgb(10 10 12 / 0.8);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-champagne\/30 *::selection{background-color:rgb(212 175 145 / 0.3)}.selection\:text-offwhite *::selection{--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.selection\:bg-champagne\/30::selection{background-color:rgb(212 175 145 / 0.3)}.selection\:text-offwhite::selection{--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.placeholder\:text-silver\/50::placeholder{color:rgb(161 161 170 / 0.5)}.hover\:border-champagne\/50:hover{border-color:rgb(212 175 145 / 0.5)}.hover\:bg-\[\#E2C2A7\]:hover{--tw-bg-opacity:1;background-color:rgb(226 194 167 / var(--tw-bg-opacity, 1))}.hover\:bg-champagne:hover{--tw-bg-opacity:1;background-color:rgb(212 175 145 / var(--tw-bg-opacity, 1))}.hover\:bg-champagne\/10:hover{background-color:rgb(212 175 145 / 0.1)}.hover\:bg-graphite:hover{--tw-bg-opacity:1;background-color:rgb(17 17 20 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/15:hover{background-color:rgb(255 255 255 / 0.15)}.hover\:text-obsidian:hover{--tw-text-opacity:1;color:rgb(10 10 12 / var(--tw-text-opacity, 1))}.hover\:text-offwhite:hover{--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.hover\:opacity-90:hover{opacity:0.9}.focus\:border-champagne\/60:focus{border-color:rgb(212 175 145 / 0.6)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-50:disabled{opacity:0.5}@media (min-width: 640px){.sm\:block{display:block}.sm\:hidden{display:none}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:space-y-28 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(7rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(7rem * var(--tw-space-y-reverse))}.sm\:p-4{padding:1rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:text-left{text-align:left}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:text-7xl{font-size:4.5rem;line-height:1}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen antialiased selection:bg-champagne/30 selection:text-offwhite">
+
+  <!-- Partículas ambientales doradas -->
+  <div id="ambient-particles" class="ambient-particles" aria-hidden="true"><span class="dot" style="width: 5.00277px; height: 5.00277px; left: 81.0181%; animation-duration: 19.6069s; animation-delay: 8.53428s;"></span><span class="dot" style="width: 4.67235px; height: 4.67235px; left: 39.6316%; animation-duration: 14.0348s; animation-delay: 4.81967s;"></span><span class="dot" style="width: 2.33176px; height: 2.33176px; left: 74.1548%; animation-duration: 15.8531s; animation-delay: 1.8546s;"></span><span class="dot" style="width: 5.81173px; height: 5.81173px; left: 18.5006%; animation-duration: 18.2238s; animation-delay: 7.03543s;"></span><span class="dot" style="width: 5.19486px; height: 5.19486px; left: 32.6622%; animation-duration: 22.1501s; animation-delay: 5.57693s;"></span><span class="dot" style="width: 2.32397px; height: 2.32397px; left: 34.047%; animation-duration: 12.6186s; animation-delay: 2.68684s;"></span><span class="dot" style="width: 2.63787px; height: 2.63787px; left: 70.4803%; animation-duration: 21.0032s; animation-delay: 4.73709s;"></span><span class="dot" style="width: 5.79847px; height: 5.79847px; left: 76.3412%; animation-duration: 12.9148s; animation-delay: 1.55175s;"></span><span class="dot" style="width: 2.19671px; height: 2.19671px; left: 83.6867%; animation-duration: 13.907s; animation-delay: 6.19101s;"></span><span class="dot" style="width: 4.20346px; height: 4.20346px; left: 49.511%; animation-duration: 16.7363s; animation-delay: 2.15667s;"></span><span class="dot" style="width: 2.29652px; height: 2.29652px; left: 97.2364%; animation-duration: 16.9934s; animation-delay: 7.20632s;"></span><span class="dot" style="width: 5.06026px; height: 5.06026px; left: 62.0671%; animation-duration: 10.231s; animation-delay: 0.515031s;"></span><span class="dot" style="width: 5.75716px; height: 5.75716px; left: 67.6794%; animation-duration: 10.2604s; animation-delay: 7.05267s;"></span><span class="dot" style="width: 4.65693px; height: 4.65693px; left: 29.2667%; animation-duration: 23.4813s; animation-delay: 7.44319s;"></span><span class="dot" style="width: 5.19565px; height: 5.19565px; left: 96.634%; animation-duration: 12.319s; animation-delay: 7.17504s;"></span><span class="dot" style="width: 2.27016px; height: 2.27016px; left: 95.1032%; animation-duration: 20.1679s; animation-delay: 0.271693s;"></span><span class="dot" style="width: 4.67753px; height: 4.67753px; left: 46.3497%; animation-duration: 12.1169s; animation-delay: 2.48073s;"></span><span class="dot" style="width: 3.81592px; height: 3.81592px; left: 1.53876%; animation-duration: 22.8712s; animation-delay: 8.45032s;"></span><span class="dot" style="width: 4.63146px; height: 4.63146px; left: 28.4258%; animation-duration: 14.7137s; animation-delay: 4.59873s;"></span><span class="dot" style="width: 4.77816px; height: 4.77816px; left: 89.0158%; animation-duration: 21.1145s; animation-delay: 9.00533s;"></span><span class="dot" style="width: 2.61398px; height: 2.61398px; left: 38.4134%; animation-duration: 18.8313s; animation-delay: 0.721104s;"></span><span class="dot" style="width: 2.15321px; height: 2.15321px; left: 27.5407%; animation-duration: 14.2997s; animation-delay: 5.60232s;"></span><span class="dot" style="width: 3.69116px; height: 3.69116px; left: 75.7349%; animation-duration: 20.459s; animation-delay: 3.67604s;"></span><span class="dot" style="width: 4.40089px; height: 4.40089px; left: 35.4243%; animation-duration: 11.1522s; animation-delay: 0.999747s;"></span></div>
+
+  <!-- Contenedor principal -->
+  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-20 space-y-24 sm:space-y-28">
+
+    <!-- =====================================================
+         1. PORTADA / HERO — PERSONALIZADO PARA LAILA Y ALEX
+         ===================================================== -->
+    <header class="text-center space-y-6 pt-4">
+      <!-- Barra superior discreta: Estado de sincronización + Conectar móvil -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-2">
+        <div id="sync-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 border border-white/10 text-[11px] uppercase tracking-[0.15em] text-silver">
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-roseGold"></span>
+          <span id="sync-status-text">Sin conexión</span>
+        </div>
+
+        <button type="button" id="open-connect-modal-btn" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/90 border border-champagne/30 text-[11px] uppercase tracking-[0.15em] text-champagne hover:bg-champagne/10 transition active:scale-95">
+          <span>📱</span>
+          <span>Conectar móvil</span>
+        </button>
+      </div>
+
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface/90 border border-champagne/25 text-xs uppercase tracking-[0.2em] text-champagne">
+        <span>Edición Especial</span>
+        <span class="w-1 h-1 rounded-full bg-champagne"></span>
+        <span>Laila y Alex</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-medium tracking-tight text-offwhite leading-tight">
+        Laila y Alex:<br class="hidden sm:block">
+        <span class="italic text-champagne font-editorial font-normal">nuestros recuerdos</span>
+      </h1>
+
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-silver leading-relaxed font-light">
+          
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="#sobre-carta" class="px-7 py-3 rounded-full bg-champagne text-obsidian font-medium text-sm tracking-wide hover:bg-[#E2C2A7] transition active:scale-95 shadow-lg shadow-champagne/10">
+          Abrir carta 💌
+        </a>
+        <a href="#album" class="px-7 py-3 rounded-full bg-surface border border-white/15 text-offwhite font-medium text-sm tracking-wide hover:border-champagne/50 transition active:scale-95">
+          Ver el álbum
+        </a>
+        <button type="button" id="open-add-modal-hero" class="px-7 py-3 rounded-full bg-surface border border-champagne/40 text-champagne font-medium text-sm tracking-wide hover:bg-champagne/10 transition active:scale-95">
+          + Añadir recuerdo
+        </button>
+      </div>
+    </header>
+
+    <div class="editorial-line"></div>
+
+    <!-- =====================================================
+         2. SOBRE INTERACTIVO CON CARTA ANIMADA
+         ===================================================== -->
+    <section id="sobre-carta" class="text-center space-y-8">
+      <div class="space-y-2">
+        <p class="text-xs uppercase tracking-[0.25em] text-champagne">Una nota para Laila</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-offwhite">Abre el sobre</h2>
+        <p class="text-sm text-silver"> </p>
+      </div>
+
+      <div class="envelope-stage pt-10 pb-4">
+       <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir sobre con carta">
+          <div class="envelope-back"></div>
+
+          <div class="letter-peek">
+            <span class="font-editorial italic text-2xl text-champagne">Para Laila,</span>
+            <p class="text-xs text-silver mt-3 leading-relaxed">
+              Pulsa para abrir y leerla completa...
+            </p>
+            <span class="mt-auto text-roseGold text-base">✦</span>
+          </div>
+
+          <div class="envelope-front"></div>
+          <div class="envelope-bottom"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Sello de cera -->
+          <div class="wax-seal">
+            <svg class="w-6 h-6 text-offwhite seal-heart" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button id="toggle-envelope-btn" type="button" class="px-6 py-2.5 rounded-full bg-surface border border-champagne/30 text-champagne text-sm font-medium hover:bg-champagne/10 transition active:scale-95">Abrir sobre</button>
+      </div>
+    </section>
+
+    <div class="editorial-line"></div>
+
+    <!-- =====================================================
+         3. ÁLBUM DE FOTOS COMPARTIDO (DINÁMICO CON FIREBASE)
+         ===================================================== -->
+    <section id="album" class="space-y-16">
+
+      <!-- Barra de acción del álbum -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface/60 border border-white/10 rounded-2xl px-6 py-4">
+        <div class="text-center sm:text-left">
+          <p class="text-xs uppercase tracking-[0.2em] text-champagne">Nuestro archivo</p>
+          <p class="text-sm text-silver"> </p>
+        </div>
+        <button type="button" id="open-add-modal-album" class="px-6 py-2.5 rounded-full bg-champagne text-obsidian font-medium text-sm hover:bg-[#E2C2A7] transition active:scale-95 shadow-lg shadow-champagne/10 whitespace-nowrap">
+          + Añadir recuerdo
+        </button>
+      </div>
+
+     <!-- SUBSECCIÓN 1: NUESTRAS PRIMERAS FOTOS -->
+<div class="space-y-8">
+  <div class="text-center space-y-2">
+    <p class="text-xs uppercase tracking-[0.25em] text-champagne">Capítulo I</p>
+    <h2 class="font-serif text-3xl sm:text-4xl text-offwhite">Nuestras primeras fotos</h2>
+    <p class="text-sm text-silver"> </p>
+  </div>
+
+  <div id="chapter1-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 1" data-date="Momento 1">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="IMG-20261216-WA0061.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/18181D/D4AF91?text=Foto+1';" alt="Foto 1" loading="eager" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 1</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 1</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 2" data-date="Momento 2">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-02.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/15151A/C98A7C?text=Foto+2';" alt="Foto 2" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 2</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 2</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 3" data-date="Momento 3">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-03.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/1A1A20/D4AF91?text=Foto+3';" alt="Foto 3" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 3</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 3</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 4" data-date="Momento 4">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-04.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/141418/A1A1AA?text=Foto+4';" alt="Foto 4" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 4</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 4</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 5" data-date="Momento 5">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-05.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/19191E/C98A7C?text=Foto+5';" alt="Foto 5" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 5</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 5</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 6" data-date="Momento 6">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-06.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/16161B/D4AF91?text=Foto+6';" alt="Foto 6" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 6</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 6</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 7" data-date="Momento 7">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-07.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/18181D/D4AF91?text=Foto+7';" alt="Foto 7" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 7</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 7</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 8" data-date="Momento 8">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-08.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/15151A/C98A7C?text=Foto+8';" alt="Foto 8" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 8</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 8</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 9" data-date="Momento 9">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-09.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/1A1A20/D4AF91?text=Foto+9';" alt="Foto 9" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 9</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 9</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 10" data-date="Momento 10">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-10.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/141418/A1A1AA?text=Foto+10';" alt="Foto 10" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 10</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 10</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 11" data-date="Momento 11">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-11.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/19191E/C98A7C?text=Foto+11';" alt="Foto 11" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 11</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 11</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 12" data-date="Momento 12">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-12.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/16161B/D4AF91?text=Foto+12';" alt="Foto 12" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 12</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 12</p>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-card cursor-pointer group" data-caption="Foto 13" data-date="Momento 13">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-graphite">
+        <img src="fotos/foto-13.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x750/18181D/D4AF91?text=Foto+13';" alt="Foto 13" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <figcaption class="mt-3 px-1">
+        <p class="text-sm font-medium text-offwhite truncate">Foto 13</p>
+        <p class="text-xs text-silver mt-0.5 truncate">Momento 13</p>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="editorial-line"></div>
+
+      <!-- SUBSECCIÓN 2: MÁS RECUERDOS -->
+      <div class="space-y-8">
+        <div class="text-center space-y-2">
+          <p class="text-xs uppercase tracking-[0.25em] text-champagne">Capítulo II</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-offwhite">Más recuerdos</h2>
+          <p class="text-sm text-silver"> </p>
+        </div>
+
+        <div id="chapter2-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"><figure class="photo-card" data-caption="Recuerdo 1" data-date="Añade una fecha">
+        <div class="aspect-square w-full overflow-hidden rounded-lg bg-graphite">
+          <img src="https://placehold.co/600x600/17171C/D4AF91?text=Recuerdo+1" onerror="this.src='https://placehold.co/600x600/18181D/D4AF91?text=Foto'" alt="Recuerdo 1" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="mt-3 px-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-medium text-offwhite truncate">Recuerdo 1</p>
+            
+          </div>
+          <p class="text-xs text-silver mt-0.5 truncate">Añade una fecha</p>
+        </figcaption>
+      </figure><figure class="photo-card" data-caption="Recuerdo 2" data-date="Añade una fecha">
+        <div class="aspect-square w-full overflow-hidden rounded-lg bg-graphite">
+          <img src="https://placehold.co/600x600/141419/C98A7C?text=Recuerdo+2" onerror="this.src='https://placehold.co/600x600/18181D/D4AF91?text=Foto'" alt="Recuerdo 2" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="mt-3 px-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-medium text-offwhite truncate">Recuerdo 2</p>
+            
+          </div>
+          <p class="text-xs text-silver mt-0.5 truncate">Añade una fecha</p>
+        </figcaption>
+      </figure><figure class="photo-card" data-caption="Recuerdo 3" data-date="Añade una fecha">
+        <div class="aspect-square w-full overflow-hidden rounded-lg bg-graphite">
+          <img src="https://placehold.co/600x600/1A1A20/A1A1AA?text=Recuerdo+3" onerror="this.src='https://placehold.co/600x600/18181D/D4AF91?text=Foto'" alt="Recuerdo 3" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="mt-3 px-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-medium text-offwhite truncate">Recuerdo 3</p>
+            
+          </div>
+          <p class="text-xs text-silver mt-0.5 truncate">Añade una fecha</p>
+        </figcaption>
+      </figure><figure class="photo-card" data-caption="Recuerdo 4" data-date="Añade una fecha">
+        <div class="aspect-square w-full overflow-hidden rounded-lg bg-graphite">
+          <img src="https://placehold.co/600x600/16161B/D4AF91?text=Recuerdo+4" onerror="this.src='https://placehold.co/600x600/18181D/D4AF91?text=Foto'" alt="Recuerdo 4" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="mt-3 px-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-medium text-offwhite truncate">Recuerdo 4</p>
+            
+          </div>
+          <p class="text-xs text-silver mt-0.5 truncate">Añade una fecha</p>
+        </figcaption>
+      </figure></div>
+      </div>
+    </section>
+
+    <div class="editorial-line"></div>
+
+    <!-- =====================================================
+         4. REPRODUCTOR INCRUSTADO DE SPOTIFY (TEMA OSCURO)
+         ===================================================== -->
+    <section id="musica" class="max-w-2xl mx-auto">
+      <div class="bg-surface/80 backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+        <div class="space-y-1">
+          <p class="text-xs uppercase tracking-[0.25em] text-champagne"> </p>
+          <h2 class="font-serif text-2xl sm:text-3xl text-offwhite">Nuestra playlist</h2>
+          <p class="text-sm text-silver"> </p>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-white/10">
+          <iframe style="border-radius:12px"
+  src="https://open.spotify.com/embed/playlist/2ZXjRN64LXlhkkQV2o5gAu?utm_source=generator&amp;theme=0"
+  width="100%" height="352" frameborder="0"
+  allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+  loading="lazy" title="Reproductor de Spotify">
+</iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="text-center pb-8 pt-2 space-y-2">
+      <p class="font-editorial italic text-3xl text-champagne">Laila &amp; Alex</p>
+      <p class="text-xs uppercase tracking-[0.2em] text-silver/70">Nuestro álbum compartido</p>
+    </footer>
+
+  </main>
+
+  <!-- =====================================================
+       MODAL DE LA CARTA
+       ===================================================== -->
+  <div id="letter-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="modal-card">
+      <button id="close-letter-btn" type="button" aria-label="Cerrar carta" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-silver hover:text-offwhite flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="space-y-5 text-offwhite/90 leading-relaxed text-sm sm:text-base font-light">
+        <p id="letter-title" class="font-editorial italic text-4xl text-champagne mb-2">
+          Para Laila,
+        </p>
+
+        <p>
+          Quería regalarte un lugar distinto, hecho a nuestra medida, donde pudiéramos guardar juntos todos esos momentos que tanto significan para mí. A veces no hace falta una fecha exacta en el calendario para saber cuándo alguien se convierte en tu persona favorita.
+        </p>
+
+        <p>
+          Gracias por las risas, por tu forma de ver la vida y por hacer especial hasta el plan más simple. Cada foto que añadamos a este álbum guarda un recuerdo que me encanta repetir en mi cabeza.
+        </p>
+
+        <p>
+          Ojalá sigamos llenando este espacio con muchísimos más momentos, canciones, viajes y anécdotas. Siempre me va a encantar compartir la vida contigo.
+        </p>
+
+        <div class="pt-4 text-right">
+          <p class="text-xs uppercase tracking-widest text-silver">Con todo mi cariño,</p>
+          <p class="font-editorial italic text-3xl text-champagne mt-1">Alex</p>
+        </div>
+
+        <div class="pt-6 text-center">
+          <button id="put-back-btn" type="button" class="px-6 py-2.5 rounded-full bg-champagne text-obsidian text-sm font-medium hover:bg-[#E2C2A7] transition active:scale-95">
+            Guardar en el sobre 💌
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL PARA AÑADIR NUEVO RECUERDO
+       ===================================================== -->
+  <div id="add-memory-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="add-memory-title">
+    <div class="modal-card max-w-lg">
+      <button id="close-add-btn" type="button" aria-label="Cerrar formulario" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-silver hover:text-offwhite flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="space-y-1 mb-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-champagne">Laila &amp; Alex</p>
+        <h3 id="add-memory-title" class="font-serif text-2xl text-offwhite">Añadir nuevo recuerdo</h3>
+      </div>
+
+      <form id="add-memory-form" class="space-y-5">
+        <!-- Input de imagen -->
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-silver mb-2">Foto del recuerdo</label>
+          <label for="memory-photo-input" class="flex flex-col items-center justify-center w-full min-h-[160px] rounded-xl border border-dashed border-champagne/40 bg-graphite/70 hover:bg-graphite transition cursor-pointer overflow-hidden relative">
+            <img id="memory-preview-img" src="" alt="Vista previa" class="hidden w-full max-h-60 object-cover">
+            <div id="memory-upload-placeholder" class="text-center p-6 space-y-2">
+              <span class="text-2xl text-champagne">✦</span>
+              <p class="text-sm text-offwhite">Pulsa para elegir una foto</p>
+              <p class="text-xs text-silver">Se comprimirá automáticamente para guardarse rápido</p>
+            </div>
+          </label>
+          <input id="memory-photo-input" type="file" accept="image/*" class="hidden" required="">
+        </div>
+
+        <!-- Título / Descripción -->
+        <div>
+          <label for="memory-title-input" class="block text-xs uppercase tracking-wider text-silver mb-1.5">Título o descripción</label>
+          <input id="memory-title-input" type="text" maxlength="80" required="" placeholder="Ej: Atardecer juntos en la playa" class="w-full px-4 py-2.5 rounded-xl bg-graphite border border-white/10 text-offwhite placeholder:text-silver/50 text-sm focus:outline-none focus:border-champagne/60">
+        </div>
+
+        <!-- Fecha / Nota -->
+        <div>
+          <label for="memory-date-input" class="block text-xs uppercase tracking-wider text-silver mb-1.5">Fecha o nota corta</label>
+          <input id="memory-date-input" type="text" maxlength="50" placeholder="Ej: Agosto 2026" class="w-full px-4 py-2.5 rounded-xl bg-graphite border border-white/10 text-offwhite placeholder:text-silver/50 text-sm focus:outline-none focus:border-champagne/60">
+        </div>
+
+        <!-- Selector de capítulo -->
+        <div>
+          <label for="memory-chapter-select" class="block text-xs uppercase tracking-wider text-silver mb-1.5">¿Dónde lo guardamos?</label>
+          <select id="memory-chapter-select" class="w-full px-4 py-2.5 rounded-xl bg-graphite border border-white/10 text-offwhite text-sm focus:outline-none focus:border-champagne/60">
+            <option value="1">Capítulo I: Nuestras primeras fotos</option>
+            <option value="2">Capítulo II: Más recuerdos</option>
+          </select>
+        </div>
+
+        <!-- Selector de autor (Laila, Alex o Ambos) -->
+        <div>
+          <label for="memory-author-select" class="block text-xs uppercase tracking-wider text-silver mb-1.5">¿Quién sube esta foto?</label>
+          <select id="memory-author-select" class="w-full px-4 py-2.5 rounded-xl bg-graphite border border-white/10 text-offwhite text-sm focus:outline-none focus:border-champagne/60">
+            <option value="Ambos">Ambos</option>
+            <option value="Laila">Laila</option>
+            <option value="Alex">Alex</option>
+          </select>
+        </div>
+
+        <p id="form-error-msg" class="text-xs text-roseGold hidden"></p>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" id="cancel-add-btn" class="px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-silver text-sm hover:text-offwhite transition">
+            Cancelar
+          </button>
+          <button type="submit" id="save-memory-btn" class="px-6 py-2.5 rounded-full bg-champagne text-obsidian font-medium text-sm hover:bg-[#E2C2A7] transition active:scale-95 disabled:opacity-50">
+            Guardar recuerdo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL DE CONFIRMACIÓN PARA ELIMINAR (SIN confirm())
+       ===================================================== -->
+  <div id="confirm-delete-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+    <div class="modal-card max-w-sm text-center space-y-5">
+      <div class="w-12 h-12 rounded-full bg-roseGold/15 border border-roseGold/40 text-roseGold flex items-center justify-center mx-auto text-xl">
+        ✕
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="confirm-delete-title" class="font-serif text-xl text-offwhite">¿Eliminar este recuerdo?</h3>
+        <p class="text-xs text-silver leading-relaxed">Esta foto se quitará del álbum compartido.</p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button type="button" id="cancel-delete-btn" class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-silver text-sm hover:text-offwhite transition">
+          Cancelar
+        </button>
+        <button type="button" id="confirm-delete-btn" class="px-5 py-2 rounded-full bg-roseGold text-obsidian font-medium text-sm hover:opacity-90 transition active:scale-95">
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       LIGHTBOX / VISOR AMPLIADO PARA LAS FOTOS DEL ÁLBUM
+       ===================================================== -->
+  <div id="lightbox-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Vista ampliada de foto">
+    <div class="relative max-w-2xl w-full bg-surface border border-white/10 rounded-2xl p-3 sm:p-4 shadow-2xl">
+      <button id="close-lightbox-btn" type="button" aria-label="Cerrar foto" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-obsidian border border-champagne/40 text-champagne hover:bg-champagne hover:text-obsidian flex items-center justify-center transition shadow-lg">
+        ✕
+      </button>
+
+      <div class="overflow-hidden rounded-xl bg-obsidian">
+        <img id="lightbox-img" src="https://placehold.co/600x750/18181D/D4AF91?text=Foto+1" alt="Nuestra primera foto" class="w-full max-h-[70vh] object-contain mx-auto">
+      </div>
+
+      <div class="text-center pt-4 pb-1">
+        <p id="lightbox-caption" class="font-serif text-lg text-offwhite">Nuestra primera foto</p>
+        <p id="lightbox-date" class="text-xs text-champagne mt-1 uppercase tracking-widest">Aquí empezó todo</p>
+        <p id="lightbox-author" class="text-[11px] text-silver mt-1.5 uppercase tracking-wider hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL: CONECTAR MÓVIL (QR + ENLACE + INSTRUCCIONES)
+       ===================================================== -->
+  <div id="connect-mobile-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="connect-mobile-title">
+    <div class="modal-card max-w-md text-center space-y-6">
+      <button id="close-connect-btn" type="button" aria-label="Cerrar panel de conexión" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-silver hover:text-offwhite flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="space-y-1.5">
+        <p class="text-xs uppercase tracking-[0.2em] text-champagne">Álbum compartido</p>
+        <h3 id="connect-mobile-title" class="font-serif text-2xl text-offwhite">Conectar móvil</h3>
+        <p class="text-xs text-silver leading-relaxed">
+          Escanea este código con la cámara de tu móvil para abrir el mismo álbum (<span id="connect-album-id" class="text-champagne font-medium">laila-y-alex</span>) y sincronizar fotos al instante.
+        </p>
+      </div>
+
+      <!-- Código QR dinámico -->
+      <div class="bg-offwhite p-3.5 rounded-2xl inline-flex items-center justify-center shadow-xl border border-champagne/30">
+        <img id="mobile-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;margin=8&amp;data=file%3A%2F%2F%2Fmedia%2Ffuse%2Fdrivefs-07bd0ce451e9851c33e6953cbc9159ef%2Froot%2FAlbum-recuerdos%2Findex.html%3Falbum%3Dlaila-y-alex" alt="Código QR para abrir el álbum en el móvil" class="w-44 h-44 rounded-lg object-contain bg-offwhite">
+      </div>
+
+      <!-- Enlace actual + botón copiar -->
+      <div class="space-y-2 text-left">
+        <label for="album-share-url" class="block text-[11px] uppercase tracking-wider text-silver">Enlace del álbum</label>
+        <div class="flex items-center gap-2">
+          <input id="album-share-url" type="text" readonly="" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-graphite border border-white/10 text-offwhite text-xs focus:outline-none focus:border-champagne/60">
+          <button id="copy-album-url-btn" type="button" class="px-4 py-2.5 rounded-xl bg-champagne text-obsidian font-medium text-xs hover:bg-[#E2C2A7] transition active:scale-95 whitespace-nowrap">
+            Copiar enlace
+          </button>
+        </div>
+      </div>
+
+      <!-- Instrucciones breves en 2 pasos -->
+      <div class="text-left bg-graphite/70 border border-white/10 rounded-2xl p-4 space-y-2.5">
+        <p class="text-[11px] uppercase tracking-wider text-champagne font-medium">Úsala como una app</p>
+        <ol class="text-xs text-silver space-y-2 leading-relaxed list-decimal list-inside">
+          <li><span class="text-offwhite">iPhone (Safari):</span> pulsa el botón <em>Compartir</em> y selecciona <em>«Añadir a pantalla de inicio»</em>.</li>
+          <li><span class="text-offwhite">Android (Chrome):</span> pulsa el menú <em>⋮</em> y selecciona <em>«Añadir a pantalla de inicio»</em> o <em>«Instalar app»</em>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante móvil (+ Foto) -->
+  <button type="button" id="floating-add-photo-btn" aria-label="Añadir nueva foto" class="fixed bottom-6 right-5 z-40 sm:hidden inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full bg-champagne text-obsidian font-semibold text-sm shadow-2xl shadow-obsidian/80 border border-white/20 active:scale-95 transition">
+    <span>+</span>
+    <span>Foto</span>
+  </button>
+
+  <!-- Toast discreto de notificación -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-surface border border-champagne/40 text-offwhite text-xs tracking-wide shadow-2xl pointer-events-none transition-opacity duration-300 opacity-0">Enlace del álbum copiado</div>
+
+  <!-- =====================================================
+       SCRIPT PRINCIPAL: FIRESTORE + SOBRE + LIGHTBOX + PARTÍCULAS
+       ===================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =====================================================
+    // 1. PARTÍCULAS DORADAS FLOTANTES
+    // =====================================================
+    const particlesContainer = document.getElementById('ambient-particles');
+    if (particlesContainer) {
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        const size = Math.random() * 4 + 2;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${Math.random() * 14 + 10}s`;
+        dot.style.animationDelay = `${Math.random() * 10}s`;
+        particlesContainer.appendChild(dot);
+      }
+    }
+
+    // Toast auxiliar
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // =====================================================
+    // 2. SOBRE INTERACTIVO Y MODAL DE LA CARTA
+    // =====================================================
+    const envelope = document.getElementById('envelope');
+    const toggleEnvelopeBtn = document.getElementById('toggle-envelope-btn');
+    const letterModal = document.getElementById('letter-modal');
+    const closeLetterBtn = document.getElementById('close-letter-btn');
+    const putBackBtn = document.getElementById('put-back-btn');
+
+    let isEnvelopeOpen = false;
+    let letterTimeout = null;
+
+    function openEnvelopeAndLetter() {
+      isEnvelopeOpen = true;
+      envelope.classList.add('is-open');
+      toggleEnvelopeBtn.textContent = 'Leer carta';
+      clearTimeout(letterTimeout);
+      letterTimeout = setTimeout(() => {
+        letterModal.classList.add('visible');
+      }, 650);
+    }
+
+    function closeLetterAndEnvelope() {
+      clearTimeout(letterTimeout);
+      letterModal.classList.remove('visible');
+      isEnvelopeOpen = false;
+      envelope.classList.remove('is-open');
+      toggleEnvelopeBtn.textContent = 'Abrir sobre';
+    }
+
+    envelope.addEventListener('click', () => {
+      if (!isEnvelopeOpen) {
+        openEnvelopeAndLetter();
+      } else {
+        letterModal.classList.add('visible');
+      }
+    });
+
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        envelope.click();
+      }
+    });
+
+    toggleEnvelopeBtn.addEventListener('click', () => {
+      if (!isEnvelopeOpen) {
+        openEnvelopeAndLetter();
+      } else {
+        letterModal.classList.add('visible');
+      }
+    });
+
+    closeLetterBtn.addEventListener('click', () => {
+      letterModal.classList.remove('visible');
+    });
+
+    putBackBtn.addEventListener('click', closeLetterAndEnvelope);
+
+    letterModal.addEventListener('click', (e) => {
+      if (e.target === letterModal) {
+        letterModal.classList.remove('visible');
+      }
+    });
+
+    // =====================================================
+    // 3. LIGHTBOX / VISOR AMPLIADO
+    // =====================================================
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxDate = document.getElementById('lightbox-date');
+    const lightboxAuthor = document.getElementById('lightbox-author');
+    const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+    function openLightbox(src, caption, date, author) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption || 'Recuerdo de Laila y Alex';
+      lightboxCaption.textContent = caption || '';
+      lightboxDate.textContent = date || '';
+      if (author) {
+        lightboxAuthor.textContent = `Subido por ${author}`;
+        lightboxAuthor.classList.remove('hidden');
+      } else {
+        lightboxAuthor.classList.add('hidden');
+      }
+      lightboxModal.classList.add('visible');
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('visible');
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Cerrar modales con tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        letterModal.classList.remove('visible');
+        closeLightbox();
+        closeAddModal();
+        closeDeleteModal();
+        closeConnectModal();
+      }
+    });
+
+    // =====================================================
+    // 4. DATOS DE EJEMPLO (SI AÚN NO HAY RECUERDOS)
+    // =====================================================
+    const placeholderChapter1 = [
+      { title: 'Foto 1',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0061.jpg' },
+      { title: 'Foto 2',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0027.jpg' },
+      { title: 'Foto 3',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0029.jpg' },
+      { title: 'Foto 4',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0028.jpg' },
+      { title: 'Foto 5',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261220-WA0016.jpg' },
+      { title: 'Foto 6',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0039.jpg' },
+      { title: 'Foto 7',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0043.jpg' },
+      { title: 'Foto 8',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0047.jpg' },
+      { title: 'Foto 9',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0050.jpg' },
+      { title: 'Foto 10',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0059.jpg' },
+      { title: 'Foto 11',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0063.jpg' },
+      { title: 'Foto 12',  img: 'fotos%20nuestros%20primeros%20recuerdos/IMG-20261216-WA0065.jpg' },
+    ];
+
+    const placeholderChapter2 = [
+      { title: 'Recuerdo 1', img: 'fotos%20mas%20recuerdos/IMG-20261220-WA0014.jpg' },
+      { title: 'Recuerdo 2', img: 'fotos%20mas%20recuerdos/IMG-20261220-WA0015.jpg' },
+      { title: 'Recuerdo 3', img: 'fotos%20mas%20recuerdos/IMG-20261220-WA0017.jpg' },
+      { title: 'Recuerdo 4', img: 'fotos%20mas%20recuerdos/IMG-20261220-WA0018.jpg' },
+      { title: 'Recuerdo 5', img: 'fotos%20mas%20recuerdos/IMG-20261216-WA0030.jpg' },
+      { title: 'Recuerdo 6', img: 'fotos%20mas%20recuerdos/IMG-20261216-WA0038.jpg' },
+      { title: 'Recuerdo 7', img: 'fotos%20mas%20recuerdos/IMG-20261216-WA0040.jpg' },
+      { title: 'Recuerdo 8', img: 'fotos%20mas%20recuerdos/IMG-20261216-WA0042.jpg' },
+      { title: 'Recuerdo 9', img: 'fotos%20mas%20recuerdos/IMG-20261216-WA0053.jpg' },
+      { title: 'Recuerdo 10', img: 'fotos%20mas%20recuerdos/IMG-20261216-WA0056.jpg' },
+      { title: 'Recuerdo 11', img: 'fotos%20mas%20recuerdos/IMG-20261216-WA0058.jpg' },
+    ];
+
+    const chapter1Grid = document.getElementById('chapter1-grid');
+    const chapter2Grid = document.getElementById('chapter2-grid');
+
+    function createPhotoCard(item, chapter, isPlaceholder = false) {
+      const figure = document.createElement('figure');
+      figure.className = 'photo-card';
+      figure.dataset.caption = item.title;
+      figure.dataset.date = item.date || '';
+
+      const aspectClass = chapter === 1 ? 'aspect-[4/5]' : 'aspect-square';
+
+      figure.innerHTML = `
+        <div class="${aspectClass} w-full overflow-hidden rounded-lg bg-graphite">
+          <img src="${item.imageData || item.img}"
+               onerror="this.src='https://placehold.co/600x600/18181D/D4AF91?text=Foto'"
+               alt="${escapeHtml(item.title)}"
+               class="w-full h-full object-cover" />
+        </div>
+        <figcaption class="mt-3 px-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-medium text-offwhite truncate">${escapeHtml(item.title)}</p>
+            ${item.author && !isPlaceholder ? `<span class="shrink-0 px-2 py-0.5 rounded-full bg-champagne/15 border border-champagne/30 text-[10px] text-champagne uppercase tracking-wider">${escapeHtml(item.author)}</span>` : ''}
+          </div>
+          ${item.date ? `<p class="text-xs text-silver mt-0.5 truncate">${escapeHtml(item.date)}</p>` : ''}
+        </figcaption>
+      `;
+
+      // Abrir lightbox al pulsar en la tarjeta
+      figure.addEventListener('click', () => {
+        openLightbox(item.imageData || item.img, item.title, item.date || '', isPlaceholder ? '' : (item.author || ''));
+      });
+
+      // Botón discreto de eliminar solo para recuerdos guardados
+      if (!isPlaceholder && item.id) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'delete-memory-btn';
+        delBtn.setAttribute('aria-label', 'Eliminar recuerdo');
+        delBtn.title = 'Eliminar recuerdo';
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDeleteModal(item.id);
+        });
+        figure.appendChild(delBtn);
+      }
+
+      return figure;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAlbum(memories) {
+      chapter1Grid.innerHTML = '';
+      chapter2Grid.innerHTML = '';
+
+      const ch1 = memories.filter(m => String(m.chapter) === '1').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const ch2 = memories.filter(m => String(m.chapter) === '2').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (ch1.length === 0) {
+        placeholderChapter1.forEach(p => chapter1Grid.appendChild(createPhotoCard(p, 1, true)));
+      } else {
+        ch1.forEach(m => chapter1Grid.appendChild(createPhotoCard(m, 1, false)));
+      }
+
+      if (ch2.length === 0) {
+        placeholderChapter2.forEach(p => chapter2Grid.appendChild(createPhotoCard(p, 2, true)));
+      } else {
+        ch2.forEach(m => chapter2Grid.appendChild(createPhotoCard(m, 2, false)));
+      }
+    }
+
+    // Render inicial inmediato con placeholders
+    renderAlbum([]);
+
+    // =====================================================
+    // 5. MODAL AÑADIR RECUERDO + COMPRESIÓN DE IMAGEN
+    // =====================================================
+    const addMemoryModal = document.getElementById('add-memory-modal');
+    const openAddHeroBtn = document.getElementById('open-add-modal-hero');
+    const openAddAlbumBtn = document.getElementById('open-add-modal-album');
+    const floatingAddPhotoBtn = document.getElementById('floating-add-photo-btn');
+    const closeAddBtn = document.getElementById('close-add-btn');
+    const cancelAddBtn = document.getElementById('cancel-add-btn');
+    const addMemoryForm = document.getElementById('add-memory-form');
+    const photoInput = document.getElementById('memory-photo-input');
+    const previewImg = document.getElementById('memory-preview-img');
+    const uploadPlaceholder = document.getElementById('memory-upload-placeholder');
+    const titleInput = document.getElementById('memory-title-input');
+    const dateInput = document.getElementById('memory-date-input');
+    const chapterSelect = document.getElementById('memory-chapter-select');
+    const authorSelect = document.getElementById('memory-author-select');
+    const saveMemoryBtn = document.getElementById('save-memory-btn');
+    const formErrorMsg = document.getElementById('form-error-msg');
+
+    let compressedImageData = '';
+
+    function openAddModal() {
+      addMemoryModal.classList.add('visible');
+    }
+
+    function closeAddModal() {
+      addMemoryModal.classList.remove('visible');
+      formErrorMsg.classList.add('hidden');
+    }
+
+    openAddHeroBtn.addEventListener('click', openAddModal);
+    openAddAlbumBtn.addEventListener('click', openAddModal);
+    if (floatingAddPhotoBtn) {
+      floatingAddPhotoBtn.addEventListener('click', openAddModal);
+    }
+    closeAddBtn.addEventListener('click', closeAddModal);
+    cancelAddBtn.addEventListener('click', closeAddModal);
+    addMemoryModal.addEventListener('click', (e) => {
+      if (e.target === addMemoryModal) closeAddModal();
+    });
+
+    // Comprime la foto en canvas a un tamaño óptimo (máx 1000px, calidad JPEG 0.78)
+    function compressImage(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('El archivo no es una imagen válida.'));
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    photoInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        formErrorMsg.classList.add('hidden');
+        compressedImageData = await compressImage(file);
+        previewImg.src = compressedImageData;
+        previewImg.classList.remove('hidden');
+        uploadPlaceholder.classList.add('hidden');
+      } catch (err) {
+        formErrorMsg.textContent = err.message;
+        formErrorMsg.classList.remove('hidden');
+      }
+    });
+
+    // =====================================================
+    // 6. MODAL CONFIRMACIÓN DE ELIMINADO
+    // =====================================================
+    const confirmDeleteModal = document.getElementById('confirm-delete-modal');
+    const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+    let pendingDeleteId = null;
+
+    function openDeleteModal(id) {
+      pendingDeleteId = id;
+      confirmDeleteModal.classList.add('visible');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      confirmDeleteModal.classList.remove('visible');
+    }
+
+    cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+    confirmDeleteModal.addEventListener('click', (e) => {
+      if (e.target === confirmDeleteModal) closeDeleteModal();
+    });
+
+    // =====================================================
+    // 7. CONEXIÓN A FIRESTORE (CON RESPALDO EN MEMORIA)
+    // =====================================================
+    // 7. CONEXIÓN A FIRESTORE + ESTADO DE SINCRONIZACIÓN + QR
+    // =====================================================
+    const syncStatusDot = document.getElementById('sync-status-dot');
+    const syncStatusText = document.getElementById('sync-status-text');
+    const connectMobileModal = document.getElementById('connect-mobile-modal');
+    const openConnectModalBtn = document.getElementById('open-connect-modal-btn');
+    const closeConnectBtn = document.getElementById('close-connect-btn');
+    const mobileQrImg = document.getElementById('mobile-qr-img');
+    const albumShareUrlInput = document.getElementById('album-share-url');
+    const copyAlbumUrlBtn = document.getElementById('copy-album-url-btn');
+    const connectAlbumIdEl = document.getElementById('connect-album-id');
+
+    // Identificador compartido de álbum (configurable por parámetro ?album=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const albumId = (urlParams.get('album') || 'laila-y-alex').trim().toLowerCase();
+    connectAlbumIdEl.textContent = albumId;
+
+    function getShareableUrl() {
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('album', albumId);
+      return shareUrl.toString();
+    }
+
+    function openConnectModal() {
+      const shareUrl = getShareableUrl();
+      albumShareUrlInput.value = shareUrl;
+      mobileQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(shareUrl)}`;
+      connectMobileModal.classList.add('visible');
+    }
+
+    function closeConnectModal() {
+      connectMobileModal.classList.remove('visible');
+    }
+
+    openConnectModalBtn.addEventListener('click', openConnectModal);
+    closeConnectBtn.addEventListener('click', closeConnectModal);
+    connectMobileModal.addEventListener('click', (e) => {
+      if (e.target === connectMobileModal) closeConnectModal();
+    });
+
+    copyAlbumUrlBtn.addEventListener('click', () => {
+      albumShareUrlInput.select();
+      albumShareUrlInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Enlace del álbum copiado');
+      } catch (err) {
+        showToast('Mantén pulsado el enlace para copiarlo');
+      }
+    });
+
+    function setSyncStatus(state) {
+      if (!syncStatusDot || !syncStatusText) return;
+      syncStatusDot.className = 'w-2 h-2 rounded-full';
+      if (state === 'live') {
+        syncStatusDot.classList.add('bg-emerald-400', 'sync-dot-live');
+        syncStatusText.textContent = 'Sincronizado en la nube';
+      } else if (state === 'syncing') {
+        syncStatusDot.classList.add('bg-champagne', 'sync-dot-live');
+        syncStatusText.textContent = 'Sincronizando...';
+      } else {
+        syncStatusDot.classList.add('bg-roseGold');
+        syncStatusText.textContent = 'Sin conexión';
+      }
+    }
+
+    let db = null;
+    let currentUser = null;
+    let memoryList = [];
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'laila-y-alex-album';
+
+    async function initCloudStorage() {
+      setSyncStatus('syncing');
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          console.warn('Sin configuración de Firebase: usando estado local en memoria.');
+          setSyncStatus('offline');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Autenticación obligatoria antes de consultar
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) {
+          setSyncStatus('offline');
+          return;
+        }
+
+        // Ruta pública compartida por albumId para sincronizar entre móvil y ordenador
+        const memoriesCol = collection(db, 'artifacts', appId, 'public', 'data', `memories_${albumId}`);
+        onSnapshot(
+          memoriesCol,
+          (snapshot) => {
+            const loaded = [];
+            snapshot.forEach((docSnap) => {
+              loaded.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            memoryList = loaded;
+            renderAlbum(memoryList);
+            setSyncStatus('live');
+          },
+          (error) => {
+            console.error('Error al escuchar recuerdos:', error);
+            setSyncStatus('offline');
+          }
+        );
+      } catch (err) {
+        console.error('Error inicializando el almacenamiento:', err);
+        setSyncStatus('offline');
+      }
+    }
+
+    initCloudStorage();
+
+    // Guardar nuevo recuerdo
+    addMemoryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!compressedImageData) {
+        formErrorMsg.textContent = 'Por favor, selecciona una foto antes de guardar.';
+        formErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      const newMemory = {
+        title: titleInput.value.trim() || 'Recuerdo juntos',
+        date: dateInput.value.trim(),
+        chapter: chapterSelect.value,
+        author: authorSelect.value || 'Ambos',
+        albumId: albumId,
+        imageData: compressedImageData,
+        createdAt: Date.now()
+      };
+
+      saveMemoryBtn.disabled = true;
+      saveMemoryBtn.textContent = 'Guardando...';
+      setSyncStatus('syncing');
+
+      try {
+        if (db && currentUser) {
+          const memoriesCol = collection(db, 'artifacts', appId, 'public', 'data', `memories_${albumId}`);
+          await addDoc(memoriesCol, newMemory);
+          setSyncStatus('live');
+        } else {
+          memoryList.push({ id: 'local-' + Date.now(), ...newMemory });
+          renderAlbum(memoryList);
+          setSyncStatus('offline');
+        }
+
+        // Resetear formulario
+        addMemoryForm.reset();
+        compressedImageData = '';
+        previewImg.classList.add('hidden');
+        previewImg.src = '';
+        uploadPlaceholder.classList.remove('hidden');
+        closeAddModal();
+        showToast('¡Recuerdo guardado en el álbum! ✨');
+      } catch (err) {
+        console.error('Error guardando recuerdo:', err);
+        formErrorMsg.textContent = 'No se pudo guardar el recuerdo. Intenta con una foto más ligera.';
+        formErrorMsg.classList.remove('hidden');
+        setSyncStatus('offline');
+      } finally {
+        saveMemoryBtn.disabled = false;
+        saveMemoryBtn.textContent = 'Guardar recuerdo';
+      }
+    });
+
+    // Confirmar eliminación
+    confirmDeleteBtn.addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      const idToDelete = pendingDeleteId;
+      closeDeleteModal();
+
+      try {
+        if (db && currentUser && !idToDelete.startsWith('local-')) {
+          setSyncStatus('syncing');
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `memories_${albumId}`, idToDelete));
+          setSyncStatus('live');
+        } else {
+          memoryList = memoryList.filter(m => m.id !== idToDelete);
+          renderAlbum(memoryList);
+        }
+        showToast('Recuerdo eliminado');
+      } catch (err) {
+        console.error('Error eliminando recuerdo:', err);
+        showToast('No se pudo eliminar el recuerdo');
+        setSyncStatus('offline');
+      }
+    });
+  </script>
+
+</body></html>
